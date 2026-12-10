@@ -18,20 +18,20 @@ namespace linalg {
 
     template <typename T>
     Ndarray<T> matmul(const Ndarray<T>& mat1, const Ndarray<T>& mat2) {
-      if (mat1.shape.size() != 2 || mat2.shape.size() != 2){
-        throw InvalidShapeException();
+      if (mat1.get_shape().size() != 2 || mat2.get_shape().size() != 2){
+        throw Ndarray<T>::InvalidShapeException();
       }
     
-      if (mat1.shape[1] != mat2.shape[0]){
-        throw IncompatibleShape();
+      if (mat1.get_shape()[1] != mat2.get_shape()[0]){
+        throw Ndarray<T>::IncompatibleShape();
       }
     
     
-      Ndarray<T> result({mat1.shape[0], mat2.shape[1]});
+      Ndarray<T> result({mat1.get_shape()[0], mat2.get_shape()[1]});
     
-      for (int i = 0; i < mat1.shape[0]; i++){
-        for (int j = 0; j < mat2.shape[1]; j++) {
-          for (int k = 0; k < mat1.shape[1]; k++){
+      for (int i = 0; i < mat1.get_shape()[0]; i++){
+        for (int j = 0; j < mat2.get_shape()[1]; j++) {
+          for (int k = 0; k < mat1.get_shape()[1]; k++){
             result[{i, j}] += mat1[{i, k}] * mat2[{k, j}];
           }
         }
