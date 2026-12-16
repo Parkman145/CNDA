@@ -62,7 +62,7 @@ public:
 
   friend std::ostream& operator<<(std::ostream& os, const Ndarray<T>& array) {
 
-    std::vector<int> checkpoints(array.shape.size());
+    std::vector<int> checkpoints(array.ndim());
 
     int mult = 1;
     
@@ -153,7 +153,7 @@ int Ndarray<T>::compute_index(const std::vector<int> &location) const
   int mult = 1;
   int pos = 0;
 
-  for (int i = shape.size() - 1; i >= 0; i--)
+  for (int i = ndim() - 1; i >= 0; i--)
   {
     pos += location[i] * mult;
     mult *= shape[i];
@@ -164,9 +164,9 @@ int Ndarray<T>::compute_index(const std::vector<int> &location) const
 
 template <typename T>
 void Ndarray<T>::compute_strides(){
-  strides.resize(shape.size());
+  strides.resize(ndim());
   int prod = 1;
-  for(int i = shape.size()-1; i >=0; i--) {
+  for(int i = ndim()-1; i >=0; i--) {
       strides[i] = prod;
       prod *= shape[i];
   }
@@ -175,7 +175,7 @@ void Ndarray<T>::compute_strides(){
 template <typename T>
 bool Ndarray<T>::is_contiguous() const {
   int expected = 1;
-  for(int i = shape.size()-1; i >=0; i--) {
+  for(int i = ndim()-1; i >=0; i--) {
       if (expected != strides[i]) return false;
       expected *= shape[i];
   }
@@ -199,12 +199,12 @@ void Ndarray<T>::write_data(const std::vector<T> &new_data){
 template <typename T>
 T &Ndarray<T>::operator[](const std::vector<int> &location)
 {
-  if (location.size() != shape.size())
+  if (location.size() != ndim())
   {
     throw IncompatibleDimensions();
   }
 
-  for (int i = 0; i < shape.size(); i++)
+  for (int i = 0; i < ndim(); i++)
   {
     if (location[i] > shape[i])
     {
