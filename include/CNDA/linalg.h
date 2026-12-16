@@ -1,5 +1,5 @@
 #ifndef LINALG_H
-#define LINALG_h
+#define LINALG_H
 #include "ndarray.h"
 #include <csignal>
 #include <stdexcept>
