@@ -40,6 +40,22 @@ namespace linalg {
       return result;
     
     }
+
+    template <typename T>
+    Ndarray<T> outer(const Ndarray<T>& vec1, const Ndarray<T>& vec2) {
+      if (vec1.ndim() > 1 or vec2.ndim() > 1) {
+        throw Ndarray<T>::IncompatibleDimensions();
+      }
+      int n = vec1.get_size();
+      int m = vec2.get_size();
+      Ndarray<T> result{{n, m}};
+      for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+          result[{i, j}] = vec1[i] * vec2[j];
+        }
+      }
+      return result;
+    }
 }
 
 }
