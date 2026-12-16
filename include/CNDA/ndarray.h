@@ -31,6 +31,7 @@ public:
 
   void write_data(const std::vector<T>& new_data);
   bool is_contiguous() const ;
+  int ndim() const;
 
   T &operator[](const std::vector<int> &location);
   T &operator[](const int location);
@@ -179,6 +180,11 @@ bool Ndarray<T>::is_contiguous() const {
       expected *= shape[i];
   }
   return true;
+}
+
+template <typename T>
+int Ndarray<T>::ndim() const {
+  return shape.size();
 }
 
 template <typename T>
