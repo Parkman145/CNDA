@@ -150,7 +150,7 @@ Ndarray<T>::Ndarray(const std::vector<int> &shape, T val)
 template <typename T>
 int Ndarray<T>::compute_index(const std::vector<int> &location) const
 {
-  int pos = 0;
+  int pos = offset;
 
   for (int i = ndim() - 1; i >= 0; i--)
   {
@@ -162,6 +162,7 @@ int Ndarray<T>::compute_index(const std::vector<int> &location) const
 
 template <typename T>
 void Ndarray<T>::compute_strides(){
+  offset = 0;
   strides.resize(ndim());
   int prod = 1;
   for(int i = ndim()-1; i >=0; i--) {
