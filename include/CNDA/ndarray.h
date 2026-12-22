@@ -206,7 +206,7 @@ T &Ndarray<T>::operator[](const std::vector<int> &location)
 
   for (int i = 0; i < ndim(); i++)
   {
-    if (location[i] > shape[i])
+    if (location[i] >= shape[i])
     {
       throw std::out_of_range("Location out of bounds");
     }
