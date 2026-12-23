@@ -27,6 +27,7 @@ private: // Private
 public:
   Ndarray(const std::vector<int> &shape);
   Ndarray(const std::vector<int> &shape, const std::vector<T> &data);
+  Ndarray(const std::vector<int> &shape, const std::shared_ptr<T[]> input_data_ptr, int data_size, int offset, const std::vector<int> strides);
   Ndarray(const std::vector<int> &shape, T val);
 
   void write_data(const std::vector<T>& new_data);
@@ -136,6 +137,37 @@ Ndarray<T>::Ndarray(const std::vector<int> &shape, const std::vector<T> &input_d
 
   std::memcpy(data.get(), input_data.data(), input_data.size() * sizeof(T));
   compute_strides();
+}
+
+template <typename T>
+Ndarray<T>::Ndarray(const std::vector<int> &shape, const std::shared_ptr<T[]> input_data_ptr, int data_size, int offset, const std::vector<int> strides)
+  : shape{shape}, data{input_data_ptr}, offset{offset}, strides{strides}, size{vector_utils::product(shape)}
+{
+  if (shape.size() != strides.size()){
+    throw std::invalid_argument("size of shape and strides must match");
+  }
+
+  std::vector<int> min_index(ndim());
+  std::vector<int> max_index(ndim());
+  // Checking if min and max are in-bounds
+  for (int i = 0; i < shape.size(); i++){
+    if (strides[i] > 0){
+      min_index[i] = 0;
+      max_index[i] = shape[i] - 1;
+    } else {
+      min_index[i] = shape[i] - 1;
+      max_index[i] = 0;
+    
+    }
+  }
+  if (compute_index(min_index) < 0) {
+    throw std::invalid_argument("Minimum possible index must be inside data buffer range");
+  }
+
+  if (compute_index(max_index) >= data_size) {
+    throw std::invalid_argument("Maximum possible index must be inside data buffer range");
+  }
+
 }
 
 template <typename T>
