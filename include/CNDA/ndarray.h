@@ -27,7 +27,7 @@ private: // Private
 public:
   Ndarray(const std::vector<int> &shape);
   Ndarray(const std::vector<int> &shape, const std::vector<T> &data);
-  Ndarray(const std::vector<int> &shape, const std::shared_ptr<T[]> input_data_ptr, int data_size, int offset, const std::vector<int> strides);
+  Ndarray(const std::vector<int> &shape, const std::shared_ptr<T[]> input_data_ptr, int data_size, int offset, const std::vector<int> &strides);
   Ndarray(const std::vector<int> &shape, T val);
 
   void write_data(const std::vector<T>& new_data);
@@ -140,7 +140,7 @@ Ndarray<T>::Ndarray(const std::vector<int> &shape, const std::vector<T> &input_d
 }
 
 template <typename T>
-Ndarray<T>::Ndarray(const std::vector<int> &shape, const std::shared_ptr<T[]> input_data_ptr, int data_size, int offset, const std::vector<int> strides)
+Ndarray<T>::Ndarray(const std::vector<int> &shape, const std::shared_ptr<T[]> input_data_ptr, int data_size, int offset, const std::vector<int> &strides)
   : shape{shape}, data{input_data_ptr}, offset{offset}, strides{strides}, size{vector_utils::product(shape)}
 {
   if (shape.size() != strides.size()){
